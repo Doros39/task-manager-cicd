@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: trello-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: trello_user
+      POSTGRES_PASSWORD: trello_password
+      POSTGRES_DB: trello_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trello_user -d trello_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: trello-clone-backend:latest
+    container_name: trello-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: trello_user
+      DB_PASSWORD: trello_password
+      DB_NAME: trello_db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: trello-clone-frontend:latest
+    container_name: trello-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
