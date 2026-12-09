@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: trello_user
+      POSTGRES_PASSWORD: trello_password
+      POSTGRES_DB: trello_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - taskflow-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  backend:
+    image: trello-clone-backend:${IMAGE_TAG:-latest}
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: trello_user
+      DB_PASSWORD: trello_password
+      DB_NAME: trello_db
+    networks:
+      - taskflow-net
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 5s
+        order: start-first
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+
+  frontend:
+    image: trello-clone-frontend:${IMAGE_TAG:-latest}
+    ports:
+      - "3000:80"
+    networks:
+      - taskflow-net
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 5s
+        order: start-first
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        
+  adminer:
+    image: adminer
+    ports:
+      - "8081:8080"
+    networks:
+      - taskflow-net
+    deploy:
+      replicas: 1
+
+networks:
+  taskflow-net:
+    driver: overlay
+
+volumes:
+  postgres_data:

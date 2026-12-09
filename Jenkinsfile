@@ -5,7 +5,7 @@ pipeline {
         stage('Budowa obrazu Backend') {
             steps {
                 dir('backend') {
-                    sh 'docker build -t trello-clone-backend:latest .'
+                    sh "docker build -t trello-clone-backend:latest -t trello-clone-backend:${env.BUILD_NUMBER} ."
                 }
             }
         }
@@ -13,7 +13,7 @@ pipeline {
         stage('Budowa obrazu Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'docker build -t trello-clone-frontend:latest .'
+                    sh "docker build -t trello-clone-frontend:latest -t trello-clone-frontend:${env.BUILD_NUMBER} ."
                 }
             }
         }
@@ -64,21 +64,20 @@ pipeline {
             }
         }
 
-        stage('Wdrozenie aplikacji (Deploy)') {
+        stage('Wdrozenie na klaster (Docker Swarm)') {
             steps {
-                echo 'Wdrazanie stosu aplikacji z baza PostgreSQL...'
-                sh 'docker rm -f trello-backend trello-frontend || true'
-                sh 'docker compose -p task-manager up -d'
+                echo "Wdrazanie wersji #${env.BUILD_NUMBER} na klaster Docker Swarm..."
+                sh "IMAGE_TAG=${env.BUILD_NUMBER} docker stack deploy --resolve-image never -c docker-stack.yml taskflow"
             }
         }
     }
 
     post {
         success {
-            slackSend(color: 'good', message: "✅ Pipeline DevSecOps zakończony sukcesem! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Testy Jest: OK | Skanowanie Trivy i npm audit zakończone.")
+            slackSend(color: 'good', message: "✅ Wdrożenie na Docker Swarm udane! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Repliki zaktualizowane (Rolling Update).")
         }
         failure {
-            slackSend(color: 'danger', message: "❌ Błąd w pipeline! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Sprawdź testy lub logi w Jenkinsie.")
+            slackSend(color: 'danger', message: "❌ Błąd w pipeline Swarm! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Sprawdź logi w Jenkinsie.")
         }
     }
 }
