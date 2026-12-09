@@ -232,11 +232,15 @@ app.delete('/api/tasks/:id', authenticateToken, async (req, res) => {
   }
 });
 
-initDb()
-  .then(() => {
-    app.listen(PORT, () => console.log(`Backend API działa na porcie ${PORT}`));
-  })
-  .catch((err) => {
-    console.error('Błąd inicjalizacji bazy danych:', err);
-    process.exit(1);
-  });
+if (require.main === module) {
+  initDb()
+    .then(() => {
+      app.listen(PORT, () => console.log(`Backend API działa na porcie ${PORT}`));
+    })
+    .catch((err) => {
+      console.error('Błąd inicjalizacji bazy danych:', err);
+      process.exit(1);
+    });
+}
+
+module.exports = { app, pool, initDb };
