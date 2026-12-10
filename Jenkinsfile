@@ -79,7 +79,7 @@ pipeline {
                     sh 'docker build -t trello-clone-e2e:latest .'
                 }
                 echo 'Uruchamianie testow End-to-End w przegladarce headless...'
-                sh 'docker run --rm --network host trello-clone-e2e:latest'
+                sh 'docker run --rm --network host --shm-size=512m trello-clone-e2e:latest'
             }
         }
     }
