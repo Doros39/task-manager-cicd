@@ -70,14 +70,26 @@ pipeline {
                 sh "IMAGE_TAG=${env.BUILD_NUMBER} docker stack deploy --resolve-image never -c docker-stack.yml taskflow"
             }
         }
+
+        stage('Testy E2E (Cypress)') {
+            steps {
+                echo 'Oczekiwanie na gotowosc replik po Rolling Update...'
+                sh 'sleep 15'
+                dir('e2e') {
+                    sh 'docker build -t trello-clone-e2e:latest .'
+                }
+                echo 'Uruchamianie testow End-to-End w przegladarce headless...'
+                sh 'docker run --rm --network host trello-clone-e2e:latest'
+            }
+        }
     }
 
     post {
         success {
-            slackSend(color: 'good', message: "✅ Wdrożenie na Docker Swarm udane! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Repliki zaktualizowane (Rolling Update).")
+            slackSend(color: 'good', message: "✅ Pełny pipeline CI/CD zakończony sukcesem! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Jest: OK | Trivy: OK | Swarm: OK | Cypress E2E: OK")
         }
         failure {
-            slackSend(color: 'danger', message: "❌ Błąd w pipeline Swarm! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Sprawdź logi w Jenkinsie.")
+            slackSend(color: 'danger', message: "❌ Błąd w pipeline! Projekt: ${env.JOB_NAME} (#${env.BUILD_NUMBER}). Sprawdź logi w Jenkinsie.")
         }
     }
 }
