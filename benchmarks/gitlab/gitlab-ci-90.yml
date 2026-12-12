@@ -1,0 +1,546 @@
+default:
+  image: alpine:3.20
+  tags:
+    - self-hosted
+
+stages:
+  - synthetic
+
+step_001:
+  stage: synthetic
+  script:
+    - echo 'test 1'
+
+step_002:
+  stage: synthetic
+  needs: [step_001]
+  script:
+    - echo 'test 2'
+
+step_003:
+  stage: synthetic
+  needs: [step_002]
+  script:
+    - echo 'test 3'
+
+step_004:
+  stage: synthetic
+  needs: [step_003]
+  script:
+    - echo 'test 4'
+
+step_005:
+  stage: synthetic
+  needs: [step_004]
+  script:
+    - echo 'test 5'
+
+step_006:
+  stage: synthetic
+  needs: [step_005]
+  script:
+    - echo 'test 6'
+
+step_007:
+  stage: synthetic
+  needs: [step_006]
+  script:
+    - echo 'test 7'
+
+step_008:
+  stage: synthetic
+  needs: [step_007]
+  script:
+    - echo 'test 8'
+
+step_009:
+  stage: synthetic
+  needs: [step_008]
+  script:
+    - echo 'test 9'
+
+step_010:
+  stage: synthetic
+  needs: [step_009]
+  script:
+    - echo 'test 10'
+
+step_011:
+  stage: synthetic
+  needs: [step_010]
+  script:
+    - echo 'test 11'
+
+step_012:
+  stage: synthetic
+  needs: [step_011]
+  script:
+    - echo 'test 12'
+
+step_013:
+  stage: synthetic
+  needs: [step_012]
+  script:
+    - echo 'test 13'
+
+step_014:
+  stage: synthetic
+  needs: [step_013]
+  script:
+    - echo 'test 14'
+
+step_015:
+  stage: synthetic
+  needs: [step_014]
+  script:
+    - echo 'test 15'
+
+step_016:
+  stage: synthetic
+  needs: [step_015]
+  script:
+    - echo 'test 16'
+
+step_017:
+  stage: synthetic
+  needs: [step_016]
+  script:
+    - echo 'test 17'
+
+step_018:
+  stage: synthetic
+  needs: [step_017]
+  script:
+    - echo 'test 18'
+
+step_019:
+  stage: synthetic
+  needs: [step_018]
+  script:
+    - echo 'test 19'
+
+step_020:
+  stage: synthetic
+  needs: [step_019]
+  script:
+    - echo 'test 20'
+
+step_021:
+  stage: synthetic
+  needs: [step_020]
+  script:
+    - echo 'test 21'
+
+step_022:
+  stage: synthetic
+  needs: [step_021]
+  script:
+    - echo 'test 22'
+
+step_023:
+  stage: synthetic
+  needs: [step_022]
+  script:
+    - echo 'test 23'
+
+step_024:
+  stage: synthetic
+  needs: [step_023]
+  script:
+    - echo 'test 24'
+
+step_025:
+  stage: synthetic
+  needs: [step_024]
+  script:
+    - echo 'test 25'
+
+step_026:
+  stage: synthetic
+  needs: [step_025]
+  script:
+    - echo 'test 26'
+
+step_027:
+  stage: synthetic
+  needs: [step_026]
+  script:
+    - echo 'test 27'
+
+step_028:
+  stage: synthetic
+  needs: [step_027]
+  script:
+    - echo 'test 28'
+
+step_029:
+  stage: synthetic
+  needs: [step_028]
+  script:
+    - echo 'test 29'
+
+step_030:
+  stage: synthetic
+  needs: [step_029]
+  script:
+    - echo 'test 30'
+
+step_031:
+  stage: synthetic
+  needs: [step_030]
+  script:
+    - echo 'test 31'
+
+step_032:
+  stage: synthetic
+  needs: [step_031]
+  script:
+    - echo 'test 32'
+
+step_033:
+  stage: synthetic
+  needs: [step_032]
+  script:
+    - echo 'test 33'
+
+step_034:
+  stage: synthetic
+  needs: [step_033]
+  script:
+    - echo 'test 34'
+
+step_035:
+  stage: synthetic
+  needs: [step_034]
+  script:
+    - echo 'test 35'
+
+step_036:
+  stage: synthetic
+  needs: [step_035]
+  script:
+    - echo 'test 36'
+
+step_037:
+  stage: synthetic
+  needs: [step_036]
+  script:
+    - echo 'test 37'
+
+step_038:
+  stage: synthetic
+  needs: [step_037]
+  script:
+    - echo 'test 38'
+
+step_039:
+  stage: synthetic
+  needs: [step_038]
+  script:
+    - echo 'test 39'
+
+step_040:
+  stage: synthetic
+  needs: [step_039]
+  script:
+    - echo 'test 40'
+
+step_041:
+  stage: synthetic
+  needs: [step_040]
+  script:
+    - echo 'test 41'
+
+step_042:
+  stage: synthetic
+  needs: [step_041]
+  script:
+    - echo 'test 42'
+
+step_043:
+  stage: synthetic
+  needs: [step_042]
+  script:
+    - echo 'test 43'
+
+step_044:
+  stage: synthetic
+  needs: [step_043]
+  script:
+    - echo 'test 44'
+
+step_045:
+  stage: synthetic
+  needs: [step_044]
+  script:
+    - echo 'test 45'
+
+step_046:
+  stage: synthetic
+  needs: [step_045]
+  script:
+    - echo 'test 46'
+
+step_047:
+  stage: synthetic
+  needs: [step_046]
+  script:
+    - echo 'test 47'
+
+step_048:
+  stage: synthetic
+  needs: [step_047]
+  script:
+    - echo 'test 48'
+
+step_049:
+  stage: synthetic
+  needs: [step_048]
+  script:
+    - echo 'test 49'
+
+step_050:
+  stage: synthetic
+  needs: [step_049]
+  script:
+    - echo 'test 50'
+
+step_051:
+  stage: synthetic
+  needs: [step_050]
+  script:
+    - echo 'test 51'
+
+step_052:
+  stage: synthetic
+  needs: [step_051]
+  script:
+    - echo 'test 52'
+
+step_053:
+  stage: synthetic
+  needs: [step_052]
+  script:
+    - echo 'test 53'
+
+step_054:
+  stage: synthetic
+  needs: [step_053]
+  script:
+    - echo 'test 54'
+
+step_055:
+  stage: synthetic
+  needs: [step_054]
+  script:
+    - echo 'test 55'
+
+step_056:
+  stage: synthetic
+  needs: [step_055]
+  script:
+    - echo 'test 56'
+
+step_057:
+  stage: synthetic
+  needs: [step_056]
+  script:
+    - echo 'test 57'
+
+step_058:
+  stage: synthetic
+  needs: [step_057]
+  script:
+    - echo 'test 58'
+
+step_059:
+  stage: synthetic
+  needs: [step_058]
+  script:
+    - echo 'test 59'
+
+step_060:
+  stage: synthetic
+  needs: [step_059]
+  script:
+    - echo 'test 60'
+
+step_061:
+  stage: synthetic
+  needs: [step_060]
+  script:
+    - echo 'test 61'
+
+step_062:
+  stage: synthetic
+  needs: [step_061]
+  script:
+    - echo 'test 62'
+
+step_063:
+  stage: synthetic
+  needs: [step_062]
+  script:
+    - echo 'test 63'
+
+step_064:
+  stage: synthetic
+  needs: [step_063]
+  script:
+    - echo 'test 64'
+
+step_065:
+  stage: synthetic
+  needs: [step_064]
+  script:
+    - echo 'test 65'
+
+step_066:
+  stage: synthetic
+  needs: [step_065]
+  script:
+    - echo 'test 66'
+
+step_067:
+  stage: synthetic
+  needs: [step_066]
+  script:
+    - echo 'test 67'
+
+step_068:
+  stage: synthetic
+  needs: [step_067]
+  script:
+    - echo 'test 68'
+
+step_069:
+  stage: synthetic
+  needs: [step_068]
+  script:
+    - echo 'test 69'
+
+step_070:
+  stage: synthetic
+  needs: [step_069]
+  script:
+    - echo 'test 70'
+
+step_071:
+  stage: synthetic
+  needs: [step_070]
+  script:
+    - echo 'test 71'
+
+step_072:
+  stage: synthetic
+  needs: [step_071]
+  script:
+    - echo 'test 72'
+
+step_073:
+  stage: synthetic
+  needs: [step_072]
+  script:
+    - echo 'test 73'
+
+step_074:
+  stage: synthetic
+  needs: [step_073]
+  script:
+    - echo 'test 74'
+
+step_075:
+  stage: synthetic
+  needs: [step_074]
+  script:
+    - echo 'test 75'
+
+step_076:
+  stage: synthetic
+  needs: [step_075]
+  script:
+    - echo 'test 76'
+
+step_077:
+  stage: synthetic
+  needs: [step_076]
+  script:
+    - echo 'test 77'
+
+step_078:
+  stage: synthetic
+  needs: [step_077]
+  script:
+    - echo 'test 78'
+
+step_079:
+  stage: synthetic
+  needs: [step_078]
+  script:
+    - echo 'test 79'
+
+step_080:
+  stage: synthetic
+  needs: [step_079]
+  script:
+    - echo 'test 80'
+
+step_081:
+  stage: synthetic
+  needs: [step_080]
+  script:
+    - echo 'test 81'
+
+step_082:
+  stage: synthetic
+  needs: [step_081]
+  script:
+    - echo 'test 82'
+
+step_083:
+  stage: synthetic
+  needs: [step_082]
+  script:
+    - echo 'test 83'
+
+step_084:
+  stage: synthetic
+  needs: [step_083]
+  script:
+    - echo 'test 84'
+
+step_085:
+  stage: synthetic
+  needs: [step_084]
+  script:
+    - echo 'test 85'
+
+step_086:
+  stage: synthetic
+  needs: [step_085]
+  script:
+    - echo 'test 86'
+
+step_087:
+  stage: synthetic
+  needs: [step_086]
+  script:
+    - echo 'test 87'
+
+step_088:
+  stage: synthetic
+  needs: [step_087]
+  script:
+    - echo 'test 88'
+
+step_089:
+  stage: synthetic
+  needs: [step_088]
+  script:
+    - echo 'test 89'
+
+step_090:
+  stage: synthetic
+  needs: [step_089]
+  script:
+    - echo 'test 90'

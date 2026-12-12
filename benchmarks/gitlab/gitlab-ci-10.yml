@@ -1,0 +1,66 @@
+default:
+  image: alpine:3.20
+  tags:
+    - self-hosted
+
+stages:
+  - synthetic
+
+step_001:
+  stage: synthetic
+  script:
+    - echo 'test 1'
+
+step_002:
+  stage: synthetic
+  needs: [step_001]
+  script:
+    - echo 'test 2'
+
+step_003:
+  stage: synthetic
+  needs: [step_002]
+  script:
+    - echo 'test 3'
+
+step_004:
+  stage: synthetic
+  needs: [step_003]
+  script:
+    - echo 'test 4'
+
+step_005:
+  stage: synthetic
+  needs: [step_004]
+  script:
+    - echo 'test 5'
+
+step_006:
+  stage: synthetic
+  needs: [step_005]
+  script:
+    - echo 'test 6'
+
+step_007:
+  stage: synthetic
+  needs: [step_006]
+  script:
+    - echo 'test 7'
+
+step_008:
+  stage: synthetic
+  needs: [step_007]
+  script:
+    - echo 'test 8'
+
+step_009:
+  stage: synthetic
+  needs: [step_008]
+  script:
+    - echo 'test 9'
+
+step_010:
+  stage: synthetic
+  needs: [step_009]
+  script:
+    - echo 'test 10'

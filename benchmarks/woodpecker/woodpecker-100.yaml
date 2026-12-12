@@ -1,0 +1,404 @@
+when:
+  - event: manual
+
+steps:
+  - name: step-001
+    image: alpine:3.20
+    commands:
+      - echo 'test 1'
+  - name: step-002
+    image: alpine:3.20
+    commands:
+      - echo 'test 2'
+  - name: step-003
+    image: alpine:3.20
+    commands:
+      - echo 'test 3'
+  - name: step-004
+    image: alpine:3.20
+    commands:
+      - echo 'test 4'
+  - name: step-005
+    image: alpine:3.20
+    commands:
+      - echo 'test 5'
+  - name: step-006
+    image: alpine:3.20
+    commands:
+      - echo 'test 6'
+  - name: step-007
+    image: alpine:3.20
+    commands:
+      - echo 'test 7'
+  - name: step-008
+    image: alpine:3.20
+    commands:
+      - echo 'test 8'
+  - name: step-009
+    image: alpine:3.20
+    commands:
+      - echo 'test 9'
+  - name: step-010
+    image: alpine:3.20
+    commands:
+      - echo 'test 10'
+  - name: step-011
+    image: alpine:3.20
+    commands:
+      - echo 'test 11'
+  - name: step-012
+    image: alpine:3.20
+    commands:
+      - echo 'test 12'
+  - name: step-013
+    image: alpine:3.20
+    commands:
+      - echo 'test 13'
+  - name: step-014
+    image: alpine:3.20
+    commands:
+      - echo 'test 14'
+  - name: step-015
+    image: alpine:3.20
+    commands:
+      - echo 'test 15'
+  - name: step-016
+    image: alpine:3.20
+    commands:
+      - echo 'test 16'
+  - name: step-017
+    image: alpine:3.20
+    commands:
+      - echo 'test 17'
+  - name: step-018
+    image: alpine:3.20
+    commands:
+      - echo 'test 18'
+  - name: step-019
+    image: alpine:3.20
+    commands:
+      - echo 'test 19'
+  - name: step-020
+    image: alpine:3.20
+    commands:
+      - echo 'test 20'
+  - name: step-021
+    image: alpine:3.20
+    commands:
+      - echo 'test 21'
+  - name: step-022
+    image: alpine:3.20
+    commands:
+      - echo 'test 22'
+  - name: step-023
+    image: alpine:3.20
+    commands:
+      - echo 'test 23'
+  - name: step-024
+    image: alpine:3.20
+    commands:
+      - echo 'test 24'
+  - name: step-025
+    image: alpine:3.20
+    commands:
+      - echo 'test 25'
+  - name: step-026
+    image: alpine:3.20
+    commands:
+      - echo 'test 26'
+  - name: step-027
+    image: alpine:3.20
+    commands:
+      - echo 'test 27'
+  - name: step-028
+    image: alpine:3.20
+    commands:
+      - echo 'test 28'
+  - name: step-029
+    image: alpine:3.20
+    commands:
+      - echo 'test 29'
+  - name: step-030
+    image: alpine:3.20
+    commands:
+      - echo 'test 30'
+  - name: step-031
+    image: alpine:3.20
+    commands:
+      - echo 'test 31'
+  - name: step-032
+    image: alpine:3.20
+    commands:
+      - echo 'test 32'
+  - name: step-033
+    image: alpine:3.20
+    commands:
+      - echo 'test 33'
+  - name: step-034
+    image: alpine:3.20
+    commands:
+      - echo 'test 34'
+  - name: step-035
+    image: alpine:3.20
+    commands:
+      - echo 'test 35'
+  - name: step-036
+    image: alpine:3.20
+    commands:
+      - echo 'test 36'
+  - name: step-037
+    image: alpine:3.20
+    commands:
+      - echo 'test 37'
+  - name: step-038
+    image: alpine:3.20
+    commands:
+      - echo 'test 38'
+  - name: step-039
+    image: alpine:3.20
+    commands:
+      - echo 'test 39'
+  - name: step-040
+    image: alpine:3.20
+    commands:
+      - echo 'test 40'
+  - name: step-041
+    image: alpine:3.20
+    commands:
+      - echo 'test 41'
+  - name: step-042
+    image: alpine:3.20
+    commands:
+      - echo 'test 42'
+  - name: step-043
+    image: alpine:3.20
+    commands:
+      - echo 'test 43'
+  - name: step-044
+    image: alpine:3.20
+    commands:
+      - echo 'test 44'
+  - name: step-045
+    image: alpine:3.20
+    commands:
+      - echo 'test 45'
+  - name: step-046
+    image: alpine:3.20
+    commands:
+      - echo 'test 46'
+  - name: step-047
+    image: alpine:3.20
+    commands:
+      - echo 'test 47'
+  - name: step-048
+    image: alpine:3.20
+    commands:
+      - echo 'test 48'
+  - name: step-049
+    image: alpine:3.20
+    commands:
+      - echo 'test 49'
+  - name: step-050
+    image: alpine:3.20
+    commands:
+      - echo 'test 50'
+  - name: step-051
+    image: alpine:3.20
+    commands:
+      - echo 'test 51'
+  - name: step-052
+    image: alpine:3.20
+    commands:
+      - echo 'test 52'
+  - name: step-053
+    image: alpine:3.20
+    commands:
+      - echo 'test 53'
+  - name: step-054
+    image: alpine:3.20
+    commands:
+      - echo 'test 54'
+  - name: step-055
+    image: alpine:3.20
+    commands:
+      - echo 'test 55'
+  - name: step-056
+    image: alpine:3.20
+    commands:
+      - echo 'test 56'
+  - name: step-057
+    image: alpine:3.20
+    commands:
+      - echo 'test 57'
+  - name: step-058
+    image: alpine:3.20
+    commands:
+      - echo 'test 58'
+  - name: step-059
+    image: alpine:3.20
+    commands:
+      - echo 'test 59'
+  - name: step-060
+    image: alpine:3.20
+    commands:
+      - echo 'test 60'
+  - name: step-061
+    image: alpine:3.20
+    commands:
+      - echo 'test 61'
+  - name: step-062
+    image: alpine:3.20
+    commands:
+      - echo 'test 62'
+  - name: step-063
+    image: alpine:3.20
+    commands:
+      - echo 'test 63'
+  - name: step-064
+    image: alpine:3.20
+    commands:
+      - echo 'test 64'
+  - name: step-065
+    image: alpine:3.20
+    commands:
+      - echo 'test 65'
+  - name: step-066
+    image: alpine:3.20
+    commands:
+      - echo 'test 66'
+  - name: step-067
+    image: alpine:3.20
+    commands:
+      - echo 'test 67'
+  - name: step-068
+    image: alpine:3.20
+    commands:
+      - echo 'test 68'
+  - name: step-069
+    image: alpine:3.20
+    commands:
+      - echo 'test 69'
+  - name: step-070
+    image: alpine:3.20
+    commands:
+      - echo 'test 70'
+  - name: step-071
+    image: alpine:3.20
+    commands:
+      - echo 'test 71'
+  - name: step-072
+    image: alpine:3.20
+    commands:
+      - echo 'test 72'
+  - name: step-073
+    image: alpine:3.20
+    commands:
+      - echo 'test 73'
+  - name: step-074
+    image: alpine:3.20
+    commands:
+      - echo 'test 74'
+  - name: step-075
+    image: alpine:3.20
+    commands:
+      - echo 'test 75'
+  - name: step-076
+    image: alpine:3.20
+    commands:
+      - echo 'test 76'
+  - name: step-077
+    image: alpine:3.20
+    commands:
+      - echo 'test 77'
+  - name: step-078
+    image: alpine:3.20
+    commands:
+      - echo 'test 78'
+  - name: step-079
+    image: alpine:3.20
+    commands:
+      - echo 'test 79'
+  - name: step-080
+    image: alpine:3.20
+    commands:
+      - echo 'test 80'
+  - name: step-081
+    image: alpine:3.20
+    commands:
+      - echo 'test 81'
+  - name: step-082
+    image: alpine:3.20
+    commands:
+      - echo 'test 82'
+  - name: step-083
+    image: alpine:3.20
+    commands:
+      - echo 'test 83'
+  - name: step-084
+    image: alpine:3.20
+    commands:
+      - echo 'test 84'
+  - name: step-085
+    image: alpine:3.20
+    commands:
+      - echo 'test 85'
+  - name: step-086
+    image: alpine:3.20
+    commands:
+      - echo 'test 86'
+  - name: step-087
+    image: alpine:3.20
+    commands:
+      - echo 'test 87'
+  - name: step-088
+    image: alpine:3.20
+    commands:
+      - echo 'test 88'
+  - name: step-089
+    image: alpine:3.20
+    commands:
+      - echo 'test 89'
+  - name: step-090
+    image: alpine:3.20
+    commands:
+      - echo 'test 90'
+  - name: step-091
+    image: alpine:3.20
+    commands:
+      - echo 'test 91'
+  - name: step-092
+    image: alpine:3.20
+    commands:
+      - echo 'test 92'
+  - name: step-093
+    image: alpine:3.20
+    commands:
+      - echo 'test 93'
+  - name: step-094
+    image: alpine:3.20
+    commands:
+      - echo 'test 94'
+  - name: step-095
+    image: alpine:3.20
+    commands:
+      - echo 'test 95'
+  - name: step-096
+    image: alpine:3.20
+    commands:
+      - echo 'test 96'
+  - name: step-097
+    image: alpine:3.20
+    commands:
+      - echo 'test 97'
+  - name: step-098
+    image: alpine:3.20
+    commands:
+      - echo 'test 98'
+  - name: step-099
+    image: alpine:3.20
+    commands:
+      - echo 'test 99'
+  - name: step-100
+    image: alpine:3.20
+    commands:
+      - echo 'test 100'

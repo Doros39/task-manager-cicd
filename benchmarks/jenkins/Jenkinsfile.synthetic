@@ -1,0 +1,14 @@
+properties([
+    parameters([
+        choice(name: 'STEPS', choices: ['10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], description: 'Liczba krokow testu syntetycznego')
+    ])
+])
+
+node {
+    def totalSteps = params.STEPS.toInteger()
+    for (int i = 1; i <= totalSteps; i++) {
+        stage("Step ${i}") {
+            sh "echo 'test ${i}'"
+        }
+    }
+}
