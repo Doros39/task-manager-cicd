@@ -1,0 +1,46 @@
+name: App Benchmark (TaskFlow)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ci-benchmark:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Backend
+        run: docker build -t taskflow-bench-backend:latest ./backend
+
+      - name: Build Frontend
+        run: docker build -t taskflow-bench-frontend:latest ./frontend
+
+      - name: Unit Tests (Jest)
+        run: docker run --rm taskflow-bench-backend:latest npm test
+
+      - name: Dependency Audit (npm audit)
+        run: |
+          docker run --rm taskflow-bench-backend:latest npm audit --omit=dev --audit-level=high || true
+          docker build --target build -t taskflow-bench-frontend-build:latest ./frontend
+          docker run --rm taskflow-bench-frontend-build:latest npm audit --omit=dev --audit-level=high || true
+
+      - name: Security Scan (Trivy)
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v trivy-cache:/root/.cache/ \
+            aquasec/trivy:latest image \
+            --severity HIGH,CRITICAL \
+            --scanners vuln \
+            --exit-code 0 \
+            taskflow-bench-backend:latest
+
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v trivy-cache:/root/.cache/ \
+            aquasec/trivy:latest image \
+            --severity HIGH,CRITICAL \
+            --scanners vuln \
+            --exit-code 0 \
+            taskflow-bench-frontend:latest

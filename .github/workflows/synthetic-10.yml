@@ -1,0 +1,27 @@
+name: Synthetic Benchmark 10 steps
+on:
+  workflow_dispatch:
+jobs:
+  synthetic:
+    runs-on: self-hosted
+    steps:
+      - name: Step 1
+        run: echo 'test 1'
+      - name: Step 2
+        run: echo 'test 2'
+      - name: Step 3
+        run: echo 'test 3'
+      - name: Step 4
+        run: echo 'test 4'
+      - name: Step 5
+        run: echo 'test 5'
+      - name: Step 6
+        run: echo 'test 6'
+      - name: Step 7
+        run: echo 'test 7'
+      - name: Step 8
+        run: echo 'test 8'
+      - name: Step 9
+        run: echo 'test 9'
+      - name: Step 10
+        run: echo 'test 10'
