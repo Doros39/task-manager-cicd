@@ -1,0 +1,38 @@
+workflow:
+  rules:
+    - if: '$BENCH_TARGET'
+
+include:
+  - local: 'benchmarks/gitlab/gitlab-ci-10.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_10"'
+  - local: 'benchmarks/gitlab/gitlab-ci-20.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_20"'
+  - local: 'benchmarks/gitlab/gitlab-ci-30.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_30"'
+  - local: 'benchmarks/gitlab/gitlab-ci-40.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_40"'
+  - local: 'benchmarks/gitlab/gitlab-ci-50.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_50"'
+  - local: 'benchmarks/gitlab/gitlab-ci-60.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_60"'
+  - local: 'benchmarks/gitlab/gitlab-ci-70.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_70"'
+  - local: 'benchmarks/gitlab/gitlab-ci-80.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_80"'
+  - local: 'benchmarks/gitlab/gitlab-ci-90.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_90"'
+  - local: 'benchmarks/gitlab/gitlab-ci-100.yml'
+    rules:
+      - if: '$BENCH_TARGET == "synthetic_100"'
+  - local: 'benchmarks/gitlab/gitlab-ci-app.yml'
+    rules:
+      - if: '$BENCH_TARGET == "app"'

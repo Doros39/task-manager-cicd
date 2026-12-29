@@ -1,0 +1,59 @@
+default:
+  image: docker:27-cli
+  tags:
+    - self-hosted
+
+stages:
+  - build_backend
+  - build_frontend
+  - unit_tests
+  - dependency_audit
+  - security_scan
+
+build_backend:
+  stage: build_backend
+  script:
+    - docker build -t taskflow-bench-backend:latest ./backend
+
+build_frontend:
+  stage: build_frontend
+  script:
+    - docker build -t taskflow-bench-frontend:latest ./frontend
+
+unit_tests:
+  stage: unit_tests
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - docker run --rm taskflow-bench-backend:latest npm test
+
+dependency_audit:
+  stage: dependency_audit
+  script:
+    - docker run --rm taskflow-bench-backend:latest npm audit --omit=dev --audit-level=high || true
+    - docker build --target build -t taskflow-bench-frontend-build:latest ./frontend
+    - docker run --rm taskflow-bench-frontend-build:latest npm audit --omit=dev --audit-level=high || true
+
+security_scan:
+  stage: security_scan
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - >
+      docker run --rm
+      -v /var/run/docker.sock:/var/run/docker.sock
+      -v trivy-cache:/root/.cache/
+      aquasec/trivy:latest image
+      --severity HIGH,CRITICAL
+      --scanners vuln
+      --exit-code 0
+      taskflow-bench-backend:latest
+    - >
+      docker run --rm
+      -v /var/run/docker.sock:/var/run/docker.sock
+      -v trivy-cache:/root/.cache/
+      aquasec/trivy:latest image
+      --severity HIGH,CRITICAL
+      --scanners vuln
+      --exit-code 0
+      taskflow-bench-frontend:latest
