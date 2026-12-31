@@ -1,0 +1,47 @@
+when:
+  - event: manual
+    evaluate: 'BENCH_TARGET == "app"'
+
+steps:
+  - name: build_backend
+    image: docker:27-cli
+    pull: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker build -t taskflow-bench-backend:latest ./backend
+
+  - name: build_frontend
+    image: docker:27-cli
+    pull: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker build -t taskflow-bench-frontend:latest ./frontend
+
+  - name: unit_tests
+    image: docker:27-cli
+    pull: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker run --rm taskflow-bench-backend:latest npm test
+
+  - name: dependency_audit
+    image: docker:27-cli
+    pull: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker run --rm taskflow-bench-backend:latest npm audit --omit=dev --audit-level=high || true
+      - docker build --target build -t taskflow-bench-frontend-build:latest ./frontend
+      - docker run --rm taskflow-bench-frontend-build:latest npm audit --omit=dev --audit-level=high || true
+
+  - name: security_scan
+    image: docker:27-cli
+    pull: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:latest image --severity HIGH,CRITICAL --scanners vuln --exit-code 0 taskflow-bench-backend:latest
+      - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:latest image --severity HIGH,CRITICAL --scanners vuln --exit-code 0 taskflow-bench-frontend:latest

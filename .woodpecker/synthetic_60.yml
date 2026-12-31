@@ -1,0 +1,307 @@
+when:
+  - event: manual
+    evaluate: 'BENCH_TARGET == "synthetic_60"'
+
+skip_clone: true
+
+steps:
+  - name: step_001
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 1'
+  - name: step_002
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 2'
+  - name: step_003
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 3'
+  - name: step_004
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 4'
+  - name: step_005
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 5'
+  - name: step_006
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 6'
+  - name: step_007
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 7'
+  - name: step_008
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 8'
+  - name: step_009
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 9'
+  - name: step_010
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 10'
+  - name: step_011
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 11'
+  - name: step_012
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 12'
+  - name: step_013
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 13'
+  - name: step_014
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 14'
+  - name: step_015
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 15'
+  - name: step_016
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 16'
+  - name: step_017
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 17'
+  - name: step_018
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 18'
+  - name: step_019
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 19'
+  - name: step_020
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 20'
+  - name: step_021
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 21'
+  - name: step_022
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 22'
+  - name: step_023
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 23'
+  - name: step_024
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 24'
+  - name: step_025
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 25'
+  - name: step_026
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 26'
+  - name: step_027
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 27'
+  - name: step_028
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 28'
+  - name: step_029
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 29'
+  - name: step_030
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 30'
+  - name: step_031
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 31'
+  - name: step_032
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 32'
+  - name: step_033
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 33'
+  - name: step_034
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 34'
+  - name: step_035
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 35'
+  - name: step_036
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 36'
+  - name: step_037
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 37'
+  - name: step_038
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 38'
+  - name: step_039
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 39'
+  - name: step_040
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 40'
+  - name: step_041
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 41'
+  - name: step_042
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 42'
+  - name: step_043
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 43'
+  - name: step_044
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 44'
+  - name: step_045
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 45'
+  - name: step_046
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 46'
+  - name: step_047
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 47'
+  - name: step_048
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 48'
+  - name: step_049
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 49'
+  - name: step_050
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 50'
+  - name: step_051
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 51'
+  - name: step_052
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 52'
+  - name: step_053
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 53'
+  - name: step_054
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 54'
+  - name: step_055
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 55'
+  - name: step_056
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 56'
+  - name: step_057
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 57'
+  - name: step_058
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 58'
+  - name: step_059
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 59'
+  - name: step_060
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 60'

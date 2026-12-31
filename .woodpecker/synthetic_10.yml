@@ -1,0 +1,57 @@
+when:
+  - event: manual
+    evaluate: 'BENCH_TARGET == "synthetic_10"'
+
+skip_clone: true
+
+steps:
+  - name: step_001
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 1'
+  - name: step_002
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 2'
+  - name: step_003
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 3'
+  - name: step_004
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 4'
+  - name: step_005
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 5'
+  - name: step_006
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 6'
+  - name: step_007
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 7'
+  - name: step_008
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 8'
+  - name: step_009
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 9'
+  - name: step_010
+    image: alpine:3.20
+    pull: false
+    commands:
+      - echo 'test 10'
